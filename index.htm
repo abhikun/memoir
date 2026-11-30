@@ -240,7 +240,7 @@
       box-shadow: 0 0 0 2px rgba(104, 146, 179, 0.28);
     }
 
-    /* Extended Card with Bottom Photo & White-to-Transparent Gradient Fade */
+    /* Extended Card with Full-Bleed Bottom Photo & Gradient Mask */
     .archive-card.has-footer-image {
       padding-bottom: 0 !important;
       background-color: #FFFFFF;
@@ -255,17 +255,30 @@
     .card-footer-photo {
       position: relative;
       z-index: 1;
-      width: 100%;
-      height: 240px;
-      margin-top: -135px;
+      width: calc(100% + 2.5rem);
+      margin-left: -1.25rem;
+      margin-right: -1.25rem;
+      height: 290px;
+      margin-top: -195px;
       overflow: hidden;
       pointer-events: none;
     }
 
+    @media (min-width: 640px) {
+      .card-footer-photo {
+        width: calc(100% + 3rem);
+        margin-left: -1.5rem;
+        margin-right: -1.5rem;
+      }
+    }
+
     @media (min-width: 860px) {
       .card-footer-photo {
-        height: 310px;
-        margin-top: -175px;
+        width: calc(100% + 3.5rem);
+        margin-left: -1.75rem;
+        margin-right: -1.75rem;
+        height: 360px;
+        margin-top: -240px;
       }
     }
 
@@ -274,18 +287,19 @@
       height: 100%;
       object-fit: cover;
       display: block;
-    }
-
-    .card-footer-photo::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
+      -webkit-mask-image: linear-gradient(
         to bottom,
-        rgba(255, 255, 255, 1) 0%,
-        rgba(255, 255, 255, 0.92) 30%,
-        rgba(255, 255, 255, 0.42) 66%,
-        rgba(255, 255, 255, 0) 100%
+        transparent 0%,
+        rgba(0, 0, 0, 0.06) 35%,
+        rgba(0, 0, 0, 0.55) 68%,
+        black 100%
+      );
+      mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(0, 0, 0, 0.06) 35%,
+        rgba(0, 0, 0, 0.55) 68%,
+        black 100%
       );
     }
 
@@ -405,7 +419,7 @@
 
           <div class="mt-3 pt-2.5 border-t border-[#CBD3D9]">
             <p class="font-mono-catalog text-[10.5px] uppercase tracking-[0.09em] text-[#636F78] leading-relaxed">
-              Forester · Naturalist · Poet · Archivist
+              Forester · Naturalist · Poet · Historian
             </p>
           </div>
         </div>
@@ -432,7 +446,7 @@
 
           <div class="mt-4 pt-3 border-t border-[#CBD3D9]">
             <p class="font-mono-catalog text-[11px] uppercase tracking-[0.1em] text-[#636F78] leading-relaxed">
-              Forester · Naturalist · Poet · Archivist
+              Forester · Naturalist · Poet · Historian
             </p>
           </div>
         </div>
@@ -505,7 +519,6 @@
       </button>
     </div>
 
-    <!-- Error notice if entries.js has a syntax mistake -->
     <div id="data-error-banner" class="hidden mb-6 bg-red-50 border border-red-200 text-red-900 rounded-md p-4 font-sans-ui text-[13px]"></div>
 
     <section aria-label="Archive Entries" id="entries-container" class="flex flex-col gap-7 lg:gap-8"></section>
@@ -545,7 +558,6 @@
 
   <div id="toast" role="status" aria-live="polite"></div>
 
-  <!-- Load external entries.js -->
   <script src="entries.js"></script>
 
   <script>
@@ -606,7 +618,6 @@
           .replace(/"/g, '&quot;');
       }
 
-      // Supports **bold** and *italics* safely after escaping HTML
       function formatText(str) {
         return escapeHTML(str)
           .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
@@ -626,7 +637,6 @@
           .join('');
       }
 
-      // Only blank lines (\n\n) create paragraphs; single wrapped lines flow naturally
       function formatProseHTML(rawText) {
         return String(rawText || '')
           .trim()
