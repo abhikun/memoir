@@ -17,14 +17,32 @@ const CATEGORIES = {
 };
 
 const ARCHIVE_ENTRIES = [
-  {
-    id: 'Reminiscing-the-days',
+{
+    id: 'reminiscing-with-brother-brahmananda',
     category: 'portraits',
     format: 'prose',
-    title: 'Reminiscing the days and times together with Brother Brahmananda….A time to meet , a time to lose.',
+    title: 'Reminiscing the days and times together with Brother Brahmananda....A time to meet , a time to lose.',
     author: 'Abhijit Rabha',
-    meta: 'IFS (now Retired)Former Special Principal Chief Conservator of Forests.Rajgarh Road, By Lane-2, Guwahati, Assam, INDIA.',
-    content: `To walk a forest beat with Brahmananda Patiri was to realise that he read the landscape the way an archivist reads an old manuscript—attentive to every marginal note left by rain, river silt, and human settlement.\n\nMost people knew one side of him well: the meticulous forest officer who could name a riverside grass from twenty paces, or the patient local historian tracing forgotten river courses through centuries-old chronicles. Yet in conversation over evening tea, those boundaries dissolved. A discussion on timber regeneration would drift effortlessly into a couplet he had been turning over in his pocket notebook, or a question about how communities remember their own migrations.\n\nHe carried a rare, unhurried romanticism—never loud, never sentimental, rooted instead in the conviction that noticing something carefully is the truest form of affection.`
+    meta: 'IFS (now Retired) Former Special Principal Chief Conservator of Forests Rajgarh Road, By Lane-2, Guwahati, Assam, INDIA',
+    image: 'img/heroimg.jpg',
+	imagePosition: 'center 70%',
+	content: `**In love and reverence for a man who was so unique**
+
+Place: The Office of the PCCF, Assam Forest Department, Rehabari on a forgotten day and month. Inside a slightly darkened office room, a young man was poring over some official looking stack of papers. It appeared that those papers merited unbroken and never ending attention but the young man looked over the stack of papers and beamed at me,”Good morning, Sir, I am Brahmnanda , Brahmanda Patiri……!
+
+Close to his left elbow, there lay paper wrapping bulging with Tamol-Paan and he was going through them with a gusto of a typical areca-nut chewing guy from our very North East India. I would never, then, know about the wonderful journey he had coursed so far in this world. He had perhaps authored several books of fiction in Assamese by that time. So, he struck a very harmonious chord with me. I liked persons with a distinctly different outlook and practice. I wondered how many young officers penned so prodigiously at that age. He had an eye for details and yielded a fluid pen. The mind appeared akin to a razor sharp one, always honed for action. And one day, I would know much of it. He had a wonderful run in his career till the finality caught up. I had quite a high hope on him and in his transition, it was not me alone, the entire gamut of the tribal communities and the societies thereof in our Assam; sadly, lost a brilliant man and an officer.
+
+Year, 1999. The place: Kokrajhar township. We called the place, of course in jest, ‘the Wild West.’ The land line telephone rang in a manner of incoming long distance call, known then better as the STD/ Subscriber Trunk Dialing. The voice that came over was that of Brahmananda. “Sir, I wish to come and work from Kokrajhar, any posts vacant there?” I was flabbergasted. None in the world those days wanted a posting in. the forest department with the Head Quarter at Kokrajhar. Well, Kokrajhar was my HQ too, eking out my existence as the Conservator of Forests, Western Assam Circle (now defunct).
+
+I thought, it was a bad idea. Then he confided about the reality being in the mainstream grabbing and chocking the department. Well, there was something about it. I maintained my presence and the posting as there was no choice left for me. But, this ….
+
+Well, he took over the vacant post of the Divisional Forest Officer, DFO, of the Social Forestry Wing of the AFD. Division : Kokrajhar, so far on a remote control administration sometimes by an Assitant Conservator of Forests who stayed next door. At Kokrajhar, those days was a mix of the Heaven and a tough times…
+
+Brahmananda got to work. His skill of public relations would sustain , since that year, till the other day when his body took no more of the damage inflicted by the system. There were some vacant land aplenty near the National Highway. He transformed that into a childrens’ park with stunning effect. Young couples , families thronged there for a photography shoot or a small picnic snacks and so on. Things were slowly coming under order from chaos. I found his knowledge on the Field Botany very impressive. In the later years, he would be the chief identifier of the plants in a forum of the Social Media, particularly the Facebook. Thus, the tail of his fans and followers grew no end. And there are lots and lots of those fans still would like to remember fondly about the association they had with Brahmananda. By this time, I shortened his name to Brahma, and when in company, I addressed him as the Brother Brahma. The name was an epitome of his characteristic creativity with the plants or projects or both.
+
+Sometimes later, the BTAD came up and Brother B. stuck to his newfound home. But, the awful system that he avoided was ingrained there . Those who harmed him, were taken away by the awful finality. He was full of dreams…dreams of becoming one of the top brasses of the Environment and Forests Department one day. I hoped on this presence to be a reality……
+
+If I were to pray for him, I would . I would wish him Peace Profound wherever he his now. Because he had unfinished dreams. To perpetuate Brother B.’s memory ; let us get together and find a way to establish his works in an ingenuous way :like promoting the best talents in biodiversity protection and so on….!`
   },
   {
     id: 'before-the-monsoon-rises',

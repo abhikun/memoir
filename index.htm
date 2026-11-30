@@ -17,6 +17,17 @@
   <script src="https://cdn.tailwindcss.com"></script>
 
   <style>
+    /* Custom Local Font — match exact filename & extension in your fonts/ folder */
+    @font-face {
+      font-family: 'CustomTributeSerif';
+      src: url('fonts/CustomTributeSerif.woff2') format('woff2'),
+           url('fonts/CustomTributeSerif.ttf') format('truetype'),
+           url('fonts/CustomTributeSerif.otf') format('opentype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
     :root {
       --paper-bg: #F3F5F6;
       --grid-minor: #E3E8EC;
@@ -59,7 +70,7 @@
       font-family: 'Cormorant Garamond', Georgia, serif;
     }
     .font-reading {
-      font-family: 'Newsreader', Georgia, serif;
+      font-family: 'CustomTributeSerif', 'Newsreader', Georgia, serif;
     }
     .font-sans-ui {
       font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -68,6 +79,7 @@
       font-family: 'IBM Plex Mono', monospace;
     }
 
+    /* Mobile-first Hero Poster Grid */
     .hero-poster-grid {
       display: grid;
       grid-template-columns: 0.78fr 1.22fr;
@@ -165,12 +177,13 @@
       }
     }
 
+    /* Legend Buttons */
     .legend-btn {
       display: flex;
       align-items: center;
       justify-content: space-between;
       width: 100%;
-      padding: 10px 10px;
+      padding: 10px;
       border-radius: 6px;
       background: transparent;
       border: 1px solid transparent;
@@ -202,8 +215,9 @@
       box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
     }
 
+    /* Archive Cards */
     .archive-card {
-      background-color: rgba(255, 255, 255, 0.78);
+      background-color: rgba(255, 255, 255, 0.86);
       backdrop-filter: blur(2px);
       border: 1px solid #DCE2E7;
       border-radius: 6px;
@@ -214,6 +228,55 @@
     .archive-card:target {
       border-color: var(--ink-secondary);
       box-shadow: 0 0 0 2px rgba(104, 146, 179, 0.28);
+    }
+
+    /* Extended Card with Bottom Photo & White-to-Transparent Gradient Fade */
+    .archive-card.has-footer-image {
+      padding-bottom: 0 !important;
+      background-color: #FFFFFF;
+    }
+
+    .archive-card.has-footer-image .archive-card-inner {
+      position: relative;
+      z-index: 2;
+      padding-bottom: 2.25rem;
+    }
+
+    .card-footer-photo {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 240px;
+      margin-top: -135px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    @media (min-width: 860px) {
+      .card-footer-photo {
+        height: 310px;
+        margin-top: -175px;
+      }
+    }
+
+    .card-footer-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-footer-photo::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 1) 0%,
+        rgba(255, 255, 255, 0.92) 30%,
+        rgba(255, 255, 255, 0.42) 66%,
+        rgba(255, 255, 255, 0) 100%
+      );
     }
 
     @media (min-width: 860px) {
@@ -234,6 +297,7 @@
       }
     }
 
+    /* Typography inside entries */
     .poem-body {
       white-space: pre-line;
       font-size: 1.125rem;
@@ -258,6 +322,17 @@
       margin-bottom: 0;
     }
 
+    /* Italicized field notes invert *italics* to upright text */
+    .field-note-body {
+      font-style: italic;
+      color: #2C353B;
+    }
+
+    .field-note-body em {
+      font-style: normal;
+    }
+
+    /* Toast */
     #toast {
       position: fixed;
       bottom: 24px;
@@ -418,6 +493,9 @@
       </button>
     </div>
 
+    <!-- Error notice if entries.js has a syntax mistake -->
+    <div id="data-error-banner" class="hidden mb-6 bg-red-50 border border-red-200 text-red-900 rounded-md p-4 font-sans-ui text-[13px]"></div>
+
     <section aria-label="Archive Entries" id="entries-container" class="flex flex-col gap-7 lg:gap-8"></section>
 
     <footer class="mt-14 lg:mt-20 pt-8 border-t border-[#CBD3D9] text-center">
@@ -455,222 +533,269 @@
 
   <div id="toast" role="status" aria-live="polite"></div>
 
+  <!-- Load external entries.js -->
   <script src="entries.js"></script>
+
   <script>
-    const entriesContainer = document.getElementById('entries-container');
-    const legendButtons = document.querySelectorAll('.legend-btn');
-    const filterResetBar = document.getElementById('filter-reset-bar');
-    const filterDescription = document.getElementById('filter-description');
-    const activeFilterLabel = document.getElementById('active-filter-label');
-    const resetFilterBtn = document.getElementById('reset-filter-btn');
-    const backToTopBtn = document.getElementById('back-to-top');
-    const toastEl = document.getElementById('toast');
-
-    let currentFilter = 'all';
-    let toastTimer = null;
-
-    function showToast(message) {
-      toastEl.textContent = message;
-      toastEl.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toastEl.classList.remove('show');
-      }, 2400);
-    }
-
-    function updateCounts() {
-      const counts = { portraits: 0, notebook: 0, memories: 0 };
-      ARCHIVE_ENTRIES.forEach(entry => {
-        if (counts[entry.category] !== undefined) {
-          counts[entry.category]++;
+    (function () {
+      const DEFAULT_CATEGORIES = {
+        portraits: {
+          label: 'Portrait',
+          description: 'Essays & accounts on his life and work',
+          color: '#F5C358'
+        },
+        notebook: {
+          label: 'From His Notebook',
+          description: 'Poems, essays & field notes in his own hand',
+          color: '#6892B3'
+        },
+        memories: {
+          label: 'Memory & Remembrance',
+          description: 'Notes and anecdotes shared by well-wishers',
+          color: '#3B4F1B'
         }
-      });
+      };
 
-      Object.keys(counts).forEach(key => {
-        const el = document.getElementById(`count-${key}`);
-        if (el) {
-          el.textContent = String(counts[key]).padStart(2, '0');
-        }
-      });
-    }
+      const categories = (typeof CATEGORIES !== 'undefined') ? CATEGORIES : DEFAULT_CATEGORIES;
+      const entries = (typeof ARCHIVE_ENTRIES !== 'undefined' && Array.isArray(ARCHIVE_ENTRIES)) ? ARCHIVE_ENTRIES : [];
 
-    function formatPoemHTML(rawText) {
-      const stanzas = rawText.trim().split(/\n\s*\n/);
-      return stanzas
-        .map(stanza => {
-          const lines = stanza
-            .split('\n')
-            .map(line => `<span class="poem-line">${escapeHTML(line.trim())}</span>`)
-            .join('');
-          return `<div class="mb-4 last:mb-0">${lines}</div>`;
-        })
-        .join('');
-    }
+      const entriesContainer = document.getElementById('entries-container');
+      const errorBanner = document.getElementById('data-error-banner');
+      const legendButtons = document.querySelectorAll('.legend-btn');
+      const filterResetBar = document.getElementById('filter-reset-bar');
+      const filterDescription = document.getElementById('filter-description');
+      const activeFilterLabel = document.getElementById('active-filter-label');
+      const resetFilterBtn = document.getElementById('reset-filter-btn');
+      const backToTopBtn = document.getElementById('back-to-top');
+      const toastEl = document.getElementById('toast');
 
-    function formatProseHTML(rawText) {
-      return rawText
-        .trim()
-        .split(/\n\s*\n/)
-        .map(p => `<p>${escapeHTML(p.trim())}</p>`)
-        .join('');
-    }
+      if (entries.length === 0) {
+        errorBanner.textContent = 'Could not load entries from entries.js. Check that entries.js is in the same folder and has no missing commas or unescaped backticks (`).';
+        errorBanner.classList.remove('hidden');
+      }
 
-    function escapeHTML(str) {
-      return str
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
+      let currentFilter = 'all';
+      let toastTimer = null;
 
-    function renderEntries(filter = 'all') {
-      const filtered = filter === 'all'
-        ? ARCHIVE_ENTRIES
-        : ARCHIVE_ENTRIES.filter(entry => entry.category === filter);
+      function showToast(message) {
+        toastEl.textContent = message;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('show');
+        }, 2400);
+      }
 
-      entriesContainer.innerHTML = '';
+      function escapeHTML(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
 
-      filtered.forEach((entry, idx) => {
-        const cat = CATEGORIES[entry.category];
-        const catalogNum = String(idx + 1).padStart(2, '0');
+      // Supports **bold** and *italics* safely after escaping HTML
+      function formatText(str) {
+        return escapeHTML(str)
+          .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+          .replace(/\*(.+?)\*/g, '<em>$1</em>');
+      }
 
-        const article = document.createElement('article');
-        article.id = entry.id;
-        article.className = 'archive-card p-5 sm:p-6 lg:p-7 relative overflow-hidden';
-        article.style.borderLeft = `4px solid ${cat.color}`;
+      function formatPoemHTML(rawText) {
+        const stanzas = String(rawText || '').trim().split(/\n\s*\n/);
+        return stanzas
+          .map(stanza => {
+            const lines = stanza
+              .split('\n')
+              .map(line => `<span class="poem-line">${formatText(line.trim())}</span>`)
+              .join('');
+            return `<div class="mb-4 last:mb-0">${lines}</div>`;
+          })
+          .join('');
+      }
 
-        const bodyHTML = entry.format === 'poem'
-          ? `<div class="poem-body font-reading mt-4 lg:mt-0 max-w-[60ch]">${formatPoemHTML(entry.content)}</div>`
-          : `<div class="prose-body font-reading mt-3.5 lg:mt-0 max-w-[62ch] ${entry.format === 'field-note' ? 'italic text-[#2C353B]' : ''}">${formatProseHTML(entry.content)}</div>`;
+      // Only blank lines (\n\n) create paragraphs; single wrapped lines flow naturally
+      function formatProseHTML(rawText) {
+        return String(rawText || '')
+          .trim()
+          .split(/\n\s*\n/)
+          .map(p => `<p>${formatText(p.trim().replace(/\s*\n\s*/g, ' '))}</p>`)
+          .join('');
+      }
 
-        article.innerHTML = `
-          <div class="archive-card-inner">
-            <div class="entry-margin-meta pb-3 border-b border-[#E6EBEF]">
-              <div class="flex items-center justify-between lg:flex-col lg:items-start gap-2 mb-2">
-                <span class="font-mono-catalog text-[10.5px] uppercase tracking-[0.1em] text-[#636F78]">
-                  No. ${catalogNum} · ${escapeHTML(cat.label)}
-                </span>
-                <button
-                  type="button"
-                  class="copy-link-btn font-mono-catalog text-[10.5px] text-[#7C8790] hover:text-[#22292E] transition px-2 py-0.5 lg:px-0 rounded hover:bg-black/5 lg:hover:bg-transparent"
-                  data-id="${escapeHTML(entry.id)}"
-                  title="Copy direct link to this entry"
-                >
-                  # Link
-                </button>
-              </div>
-
-              <div class="font-sans-ui text-[13px] text-[#535E66] flex flex-wrap lg:flex-col items-center lg:items-start gap-x-2 gap-y-0.5">
-                <span class="font-medium text-[#2A3339]">${escapeHTML(entry.author)}</span>
-                ${entry.meta ? `<span class="lg:hidden text-[#9AA4AC]">·</span><span class="text-[12px] text-[#69757E]">${escapeHTML(entry.meta)}</span>` : ''}
-              </div>
-            </div>
-
-            <div class="min-w-0">
-              ${entry.title ? `<h2 class="font-display font-semibold text-[23px] sm:text-[26px] leading-[1.2] text-[#1D2328] mb-3">${escapeHTML(entry.title)}</h2>` : ''}
-              ${bodyHTML}
-            </div>
-          </div>
-        `;
-
-        entriesContainer.appendChild(article);
-      });
-
-      document.querySelectorAll('.copy-link-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const id = btn.getAttribute('data-id');
-          const url = `${window.location.origin}${window.location.pathname}#${id}`;
-          history.replaceState(null, '', `#${id}`);
-
-          const tempInput = document.createElement('input');
-          tempInput.value = url;
-          document.body.appendChild(tempInput);
-          tempInput.select();
-          try {
-            document.execCommand('copy');
-            showToast('Direct link copied to clipboard');
-          } catch (err) {
-            showToast('Link updated in address bar');
+      function updateCounts() {
+        const counts = { portraits: 0, notebook: 0, memories: 0 };
+        entries.forEach(entry => {
+          if (counts[entry.category] !== undefined) {
+            counts[entry.category]++;
           }
-          document.body.removeChild(tempInput);
         });
-      });
-    }
 
-    function setFilter(category, shouldScroll = true) {
-      if (currentFilter === category && category !== 'all') {
-        currentFilter = 'all';
-      } else {
-        currentFilter = category;
+        Object.keys(counts).forEach(key => {
+          const el = document.getElementById(`count-${key}`);
+          if (el) {
+            el.textContent = String(counts[key]).padStart(2, '0');
+          }
+        });
+      }
+
+      function renderEntries(filter = 'all') {
+        const filtered = filter === 'all'
+          ? entries
+          : entries.filter(entry => entry.category === filter);
+
+        entriesContainer.innerHTML = '';
+
+        filtered.forEach((entry, idx) => {
+          const cat = categories[entry.category] || categories.portraits;
+          const catalogNum = String(idx + 1).padStart(2, '0');
+          const hasImage = Boolean(entry.image);
+
+          const article = document.createElement('article');
+          article.id = entry.id || `entry-${idx + 1}`;
+          article.className = `archive-card p-5 sm:p-6 lg:p-7 relative overflow-hidden ${hasImage ? 'has-footer-image' : ''}`;
+          article.style.borderLeft = `4px solid ${cat.color}`;
+
+          const bodyHTML = entry.format === 'poem'
+            ? `<div class="poem-body font-reading mt-4 lg:mt-0 max-w-[60ch]">${formatPoemHTML(entry.content)}</div>`
+            : `<div class="prose-body font-reading mt-3.5 lg:mt-0 max-w-[62ch] ${entry.format === 'field-note' ? 'field-note-body' : ''}">${formatProseHTML(entry.content)}</div>`;
+
+          const footerPhotoHTML = hasImage
+            ? `<div class="card-footer-photo">
+                 <img src="${escapeHTML(entry.image)}" alt="" style="object-position: ${escapeHTML(entry.imagePosition || 'center center')};" />
+               </div>`
+            : '';
+
+          article.innerHTML = `
+            <div class="archive-card-inner">
+              <div class="entry-margin-meta pb-3 border-b border-[#E6EBEF]">
+                <div class="flex items-center justify-between lg:flex-col lg:items-start gap-2 mb-2">
+                  <span class="font-mono-catalog text-[10.5px] uppercase tracking-[0.1em] text-[#636F78]">
+                    No. ${catalogNum} · ${escapeHTML(cat.label)}
+                  </span>
+                  <button
+                    type="button"
+                    class="copy-link-btn font-mono-catalog text-[10.5px] text-[#7C8790] hover:text-[#22292E] transition px-2 py-0.5 lg:px-0 rounded hover:bg-black/5 lg:hover:bg-transparent"
+                    data-id="${escapeHTML(article.id)}"
+                    title="Copy direct link to this entry"
+                  >
+                    # Link
+                  </button>
+                </div>
+
+                <div class="font-sans-ui text-[13px] text-[#535E66] flex flex-wrap lg:flex-col items-center lg:items-start gap-x-2 gap-y-0.5">
+                  <span class="font-medium text-[#2A3339]">${escapeHTML(entry.author)}</span>
+                  ${entry.meta ? `<span class="lg:hidden text-[#9AA4AC]">·</span><span class="text-[12px] text-[#69757E]">${escapeHTML(entry.meta)}</span>` : ''}
+                </div>
+              </div>
+
+              <div class="min-w-0">
+                ${entry.title ? `<h2 class="font-display font-semibold text-[23px] sm:text-[26px] leading-[1.2] text-[#1D2328] mb-3">${escapeHTML(entry.title)}</h2>` : ''}
+                ${bodyHTML}
+              </div>
+            </div>
+            ${footerPhotoHTML}
+          `;
+
+          entriesContainer.appendChild(article);
+        });
+
+        document.querySelectorAll('.copy-link-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-id');
+            const url = `${window.location.origin}${window.location.pathname}#${id}`;
+            history.replaceState(null, '', `#${id}`);
+
+            const tempInput = document.createElement('input');
+            tempInput.value = url;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+              document.execCommand('copy');
+              showToast('Direct link copied to clipboard');
+            } catch (err) {
+              showToast('Link updated in address bar');
+            }
+            document.body.removeChild(tempInput);
+          });
+        });
+      }
+
+      function setFilter(category, shouldScroll = true) {
+        if (currentFilter === category && category !== 'all') {
+          currentFilter = 'all';
+        } else {
+          currentFilter = category;
+        }
+
+        legendButtons.forEach(btn => {
+          const isMatch = btn.getAttribute('data-filter') === currentFilter;
+          btn.classList.toggle('active', isMatch);
+        });
+
+        if (currentFilter === 'all') {
+          activeFilterLabel.textContent = 'Complete Folio';
+          filterResetBar.classList.add('hidden');
+        } else {
+          const cat = categories[currentFilter];
+          activeFilterLabel.textContent = cat.label;
+          filterDescription.textContent = cat.description;
+          filterResetBar.classList.remove('hidden');
+        }
+
+        renderEntries(currentFilter);
+
+        if (shouldScroll) {
+          const anchor = document.getElementById('archive-feed-anchor');
+          if (anchor) {
+            anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
       }
 
       legendButtons.forEach(btn => {
-        const isMatch = btn.getAttribute('data-filter') === currentFilter;
-        btn.classList.toggle('active', isMatch);
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-filter');
+          setFilter(filter, true);
+        });
       });
 
-      if (currentFilter === 'all') {
-        activeFilterLabel.textContent = 'Complete Folio';
-        filterResetBar.classList.add('hidden');
-      } else {
-        const cat = CATEGORIES[currentFilter];
-        activeFilterLabel.textContent = cat.label;
-        filterDescription.textContent = cat.description;
-        filterResetBar.classList.remove('hidden');
-      }
+      resetFilterBtn.addEventListener('click', () => {
+        setFilter('all', false);
+      });
 
-      renderEntries(currentFilter);
+      document.getElementById('contribute-btn').addEventListener('click', (e) => {
+        const href = e.currentTarget.getAttribute('href');
+        if (href === '#contribute-note') {
+          e.preventDefault();
+          showToast('Tip: Replace href="#contribute-note" with your Google Form link');
+        }
+      });
 
-      if (shouldScroll) {
-        const anchor = document.getElementById('archive-feed-anchor');
-        if (anchor) {
-          anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 420) {
+          backToTopBtn.classList.remove('opacity-0', 'pointer-events-none');
+        } else {
+          backToTopBtn.classList.add('opacity-0', 'pointer-events-none');
+        }
+      }, { passive: true });
+
+      backToTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      updateCounts();
+      renderEntries('all');
+
+      if (window.location.hash) {
+        const targetEl = document.querySelector(window.location.hash);
+        if (targetEl) {
+          setTimeout(() => {
+            targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }, 150);
         }
       }
-    }
-
-    legendButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const filter = btn.getAttribute('data-filter');
-        setFilter(filter, true);
-      });
-    });
-
-    resetFilterBtn.addEventListener('click', () => {
-      setFilter('all', false);
-    });
-
-    document.getElementById('contribute-btn').addEventListener('click', (e) => {
-      const href = e.currentTarget.getAttribute('href');
-      if (href === '#contribute-note') {
-        e.preventDefault();
-        showToast('Tip: Replace href="#contribute-note" with your Google Form link');
-      }
-    });
-
-    window.addEventListener('scroll', () => {
-      if (window.scrollY > 420) {
-        backToTopBtn.classList.remove('opacity-0', 'pointer-events-none');
-      } else {
-        backToTopBtn.classList.add('opacity-0', 'pointer-events-none');
-      }
-    }, { passive: true });
-
-    backToTopBtn.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-
-    updateCounts();
-    renderEntries('all');
-
-    if (window.location.hash) {
-      const targetEl = document.querySelector(window.location.hash);
-      if (targetEl) {
-        setTimeout(() => {
-          targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }, 150);
-      }
-    }
+    })();
   </script>
 </body>
 </html>
