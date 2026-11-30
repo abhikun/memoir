@@ -223,6 +223,21 @@ After walking around and feeling the breeze on our faces in the swings our host 
 
 About an hour into the drive we arrived at a small hamlet, 'Panbang' in the Assam Bhutan Border. We stopped, moved around on foot and decided surprisingly, we were all hungry again. After checking in on the small eateries we decided on one that offered boiled chicken and some dumplings with the famous boiled red chilies and tomato chutney and we hogged down everything with some good Bhutan wine. But that didn't stop us from experiencing the excellent late lunch that awaited us back at our base camp. Soon it was time to return with fond good byes, as we planned to come home that very day. We probably spent around ten hours with the two of them. We talked about life, jobs, children, hobbies, nature, and wildlife with so much familiarity. Even our girls enjoyed as much as we did. The memory of a single day could be so vivid is unbelievable. It is probably true as Maya Angelou said, that people will forget what you said, people will forget what you did but people will always remember how you made them feel, and that is why Patiri-da's memory is still so fresh in my mind... Even later Patiri da was my wikipedia. I wouldn't have to debate with myself whether or not to send a picture of a plant to identity and he would rightly do so... *clematis*, *queen's wreath*, *magnolia* ....a wealth of knowledge, a nice man in a, not so nice world, resting in a peaceful place.`
   },
+    {
+    id: 'archana-gallery',
+    category: 'memories',
+    format: 'photo',
+    title: 'Memories at Manas',
+    author: 'Archana Deka',
+    meta: 'Anaesthesiologist-Tezpur',
+	images: [
+	'img/manas1.png',
+	'img/manas2.png',
+	'img/manas3.png',
+	'img/manas4.png',
+	],
+    content: `Photographs carried over from the winter visit to Manas and Panbang.`
+  },
       {
     id: 'patiri-dada-smoron',
     category: 'memories',
