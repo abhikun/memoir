@@ -245,13 +245,5 @@ About an hour into the drive we arrived at a small hamlet, 'Panbang' in the Assa
 মানুহ এদিন এই পৃথিৱীৰ পৰা আঁতৰি যায়, কিন্তু তেওঁলোকৰ কৰ্ম, আদৰ্শ আৰু স্মৃতিয়ে আনৰ হৃদয়ত চিৰদিনৰ বাবে স্থান লাভ কৰি থাকে।`
   },
 
-  {
-    id: 'remembering-his-patience',
-    category: 'memories',
-    format: 'prose',
-    title: 'A Quiet Mentor in the Field',
-    author: 'Dr. Pranab Das',
-    meta: 'Botanist & Collaborator',
-    content: `When I was preparing my earliest notes on floodplain flora, he sent back my draft covered in neat, encouraging pencil annotations—correcting two local names and adding three historical references I would never have found on my own. His generosity with knowledge had no trace of ego.`
-  }
+
 ];
