@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brahmananda Patiri — Notes on and by a romanticist</title>
+  <meta name="description" content="An archival tribute, collected writings, and remembrances for Brahmananda Patiri — forest officer, naturalist, poet, and history archivist." />
+
+  <meta property="og:title" content="Brahmananda Patiri — Notes on and by a romanticist" />
+  <meta property="og:description" content="Portraits, writings from his notebook, and memories from friends & well-wishers." />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=Jost:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --paper-bg: #F3F5F6;
+      --grid-minor: #E3E8EC;
+      --grid-major: #D6DEE4;
+      --ink-primary: #22292E;
+      --ink-secondary: #535E66;
+      --ink-muted: #7C8790;
+      --hairline: #CBD3D9;
+
+      --swatch-portraits: #F5C358;
+      --swatch-notebook: #6892B3;
+      --swatch-memories: #3B4F1B;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--paper-bg);
+      background-image:
+        linear-gradient(to right, var(--grid-major) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-major) 1px, transparent 1px),
+        linear-gradient(to right, var(--grid-minor) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-minor) 1px, transparent 1px);
+      background-size:
+        144px 144px,
+        144px 144px,
+        36px 36px,
+        36px 36px;
+      background-position: -1px -1px;
+      color: var(--ink-primary);
+      font-family: 'Newsreader', Georgia, serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+    .font-reading {
+      font-family: 'Newsreader', Georgia, serif;
+    }
+    .font-sans-ui {
+      font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .font-mono-catalog {
+      font-family: 'IBM Plex Mono', monospace;
+    }
+
+    .hero-poster-grid {
+      display: grid;
+      grid-template-columns: 0.78fr 1.22fr;
+      grid-template-rows: auto auto 1fr;
+      gap: 12px 14px;
+      align-items: stretch;
+    }
+
+    .window-pane {
+      position: relative;
+      overflow: hidden;
+      background-color: #DCE4EA;
+      border: 1px solid rgba(34, 41, 46, 0.08);
+      box-shadow: 0 1px 2px rgba(34, 41, 46, 0.04);
+    }
+
+    .window-pane img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: contrast(0.98) saturate(1.04);
+      transition: transform 0.7s ease;
+    }
+
+    .window-pane:hover img {
+      transform: scale(1.02);
+    }
+
+    .pane-tall {
+      grid-column: 1;
+      grid-row: 1 / 3;
+      min-height: 225px;
+    }
+
+    .hero-title-block {
+      grid-column: 2;
+      grid-row: 1;
+      padding-top: 2px;
+      padding-right: 4px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    .pane-small-square {
+      grid-column: 1;
+      grid-row: 3;
+      aspect-ratio: 1 / 1;
+    }
+
+    .pane-main-frame {
+      grid-column: 2;
+      grid-row: 2 / 4;
+      min-height: 205px;
+    }
+
+    .desktop-title-block {
+      display: none;
+    }
+
+    @media (min-width: 860px) {
+      .desktop-hero-spread {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        gap: 36px 44px;
+        align-items: center;
+      }
+
+      .mobile-title-block {
+        display: none;
+      }
+
+      .desktop-title-block {
+        display: block;
+        margin-bottom: 1.75rem;
+      }
+
+      .hero-poster-grid {
+        gap: 14px 16px;
+      }
+
+      .pane-tall {
+        min-height: 270px;
+      }
+
+      .pane-main-frame {
+        min-height: 250px;
+      }
+
+      .desktop-side-panel {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+    }
+
+    .legend-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 10px 10px;
+      border-radius: 6px;
+      background: transparent;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+      text-align: left;
+    }
+
+    .legend-btn:hover {
+      background-color: rgba(255, 255, 255, 0.65);
+      border-color: var(--hairline);
+    }
+
+    .legend-btn:active {
+      transform: scale(0.99);
+    }
+
+    .legend-btn.active {
+      background-color: rgba(255, 255, 255, 0.88);
+      border-color: var(--ink-muted);
+      box-shadow: 0 2px 6px rgba(34, 41, 46, 0.05);
+    }
+
+    .legend-swatch {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      border-radius: 3px;
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+    }
+
+    .archive-card {
+      background-color: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(2px);
+      border: 1px solid #DCE2E7;
+      border-radius: 6px;
+      box-shadow: 0 2px 8px rgba(34, 41, 46, 0.03);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .archive-card:target {
+      border-color: var(--ink-secondary);
+      box-shadow: 0 0 0 2px rgba(104, 146, 179, 0.28);
+    }
+
+    @media (min-width: 860px) {
+      .archive-card-inner {
+        display: grid;
+        grid-template-columns: 210px minmax(0, 1fr);
+        gap: 28px;
+        align-items: start;
+      }
+
+      .entry-margin-meta {
+        position: sticky;
+        top: 28px;
+        padding-right: 16px;
+        border-right: 1px solid #E6EBEF;
+        border-bottom: none !important;
+        padding-bottom: 0 !important;
+      }
+    }
+
+    .poem-body {
+      white-space: pre-line;
+      font-size: 1.125rem;
+      line-height: 1.78;
+      color: var(--ink-primary);
+    }
+
+    .poem-line {
+      display: block;
+      padding-left: 1.4em;
+      text-indent: -1.4em;
+    }
+
+    .prose-body p {
+      font-size: 1.125rem;
+      line-height: 1.75;
+      color: var(--ink-primary);
+      margin-bottom: 1.15em;
+    }
+
+    .prose-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background-color: #22292E;
+      color: #F3F5F6;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      letter-spacing: 0.03em;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 50;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body class="min-h-screen selection:bg-[#6892B3]/20">
+
+  <main class="mx-auto w-full max-w-[460px] sm:max-w-[540px] lg:max-w-[920px] px-5 lg:px-8 pt-9 lg:pt-14 pb-20 lg:pb-24">
+
+    <header aria-label="Brahmananda Patiri Memorial Header" class="desktop-hero-spread">
+
+      <div class="hero-poster-grid">
+        <div class="window-pane pane-tall rounded-[3px]">
+          <img
+            src="img/heroTL.jpg"
+            alt="Sunlit wooded hills rising behind tall golden grass"
+            style="object-position: 22% 25%;"
+            onerror="this.src='https://placehold.co/320x520/8BA7B8/F3F5F6?text=Ridge+%26+Forest'"
+          />
+        </div>
+
+        <div class="hero-title-block mobile-title-block">
+          <p class="font-display text-[17px] sm:text-[19px] leading-[1.22] text-[#2F373D] tracking-[0.01em] mb-3">
+            Notes on and by a<br />romanticist
+          </p>
+
+          <h1 class="font-display font-medium text-[31px] sm:text-[37px] leading-[1.06] tracking-[-0.01em] text-[#1D2328] break-words">
+            Brahmananda<br />Patiri
+          </h1>
+
+          <div class="mt-3 pt-2.5 border-t border-[#CBD3D9]">
+            <p class="font-mono-catalog text-[10.5px] uppercase tracking-[0.09em] text-[#636F78] leading-relaxed">
+              Forester · Naturalist · Poet · Archivist
+            </p>
+          </div>
+        </div>
+
+        <div class="window-pane pane-small-square rounded-[3px]">
+          <img
+            src="img/heroBL.jpg"
+            alt="Clear stream water edging mossy grass"
+            style="object-position: 18% 78%;"
+            onerror="this.src='https://placehold.co/300x300/6892B3/F3F5F6?text=Stream+Detail'"
+          />
+        </div>
+
+        <div class="window-pane pane-main-frame rounded-[3px]">
+          <img
+            src="img/heroBR.jpg"
+            alt="Sunlit golden meadow alongside a mountain river"
+            style="object-position: 55% 62%;"
+            onerror="this.src='https://placehold.co/520x520/F5C358/22292E?text=Meadow+%26+Stream'"
+          />
+        </div>
+      </div>
+
+      <div class="desktop-side-panel mt-7 lg:mt-0">
+        <div class="desktop-title-block">
+          <p class="font-display text-[21px] leading-[1.25] text-[#2F373D] tracking-[0.01em] mb-2.5">
+            Notes on and by a romanticist
+          </p>
+
+          <h1 class="font-display font-medium text-[46px] xl:text-[50px] leading-[1.04] tracking-[-0.01em] text-[#1D2328]">
+            Brahmananda<br />Patiri
+          </h1>
+
+          <div class="mt-4 pt-3 border-t border-[#CBD3D9]">
+            <p class="font-mono-catalog text-[11px] uppercase tracking-[0.1em] text-[#636F78] leading-relaxed">
+              Forester · Naturalist · Poet · Archivist
+            </p>
+          </div>
+        </div>
+
+        <nav aria-label="Archive Sections" class="pt-1 lg:pt-2">
+          <p class="hidden lg:block font-mono-catalog text-[10.5px] uppercase tracking-[0.12em] text-[#7C8790] mb-2.5">
+            Folio Sections
+          </p>
+          <div class="flex flex-col gap-1.5" id="legend-nav">
+            <button type="button" class="legend-btn" data-filter="portraits">
+              <span class="flex items-center gap-3.5">
+                <span class="legend-swatch" style="background-color: var(--swatch-portraits);"></span>
+                <span class="font-sans-ui text-[13px] sm:text-[14px] font-medium uppercase tracking-[0.11em] text-[#22292E]">
+                  Portraits
+                </span>
+              </span>
+              <span class="flex items-center gap-2 font-mono-catalog text-[11px] text-[#6E7A83]">
+                <span id="count-portraits">00</span>
+                <span aria-hidden="true">→</span>
+              </span>
+            </button>
+
+            <button type="button" class="legend-btn" data-filter="notebook">
+              <span class="flex items-center gap-3.5">
+                <span class="legend-swatch" style="background-color: var(--swatch-notebook);"></span>
+                <span class="font-sans-ui text-[13px] sm:text-[14px] font-medium uppercase tracking-[0.11em] text-[#22292E]">
+                  From His Notebook
+                </span>
+              </span>
+              <span class="flex items-center gap-2 font-mono-catalog text-[11px] text-[#6E7A83]">
+                <span id="count-notebook">00</span>
+                <span aria-hidden="true">→</span>
+              </span>
+            </button>
+
+            <button type="button" class="legend-btn" data-filter="memories">
+              <span class="flex items-center gap-3.5">
+                <span class="legend-swatch" style="background-color: var(--swatch-memories);"></span>
+                <span class="font-sans-ui text-[13px] sm:text-[14px] font-medium uppercase tracking-[0.11em] text-[#22292E]">
+                  Memories &amp; Remembrances
+                </span>
+              </span>
+              <span class="flex items-center gap-2 font-mono-catalog text-[11px] text-[#6E7A83]">
+                <span id="count-memories">00</span>
+                <span aria-hidden="true">→</span>
+              </span>
+            </button>
+          </div>
+        </nav>
+      </div>
+
+    </header>
+
+    <div class="my-8 lg:my-12 flex items-center gap-3" id="archive-feed-anchor">
+      <div class="h-[1px] flex-1 bg-[#CBD3D9]"></div>
+      <span id="active-filter-label" class="font-mono-catalog text-[11px] uppercase tracking-[0.12em] text-[#636F78]">
+        Complete Folio
+      </span>
+      <div class="h-[1px] flex-1 bg-[#CBD3D9]"></div>
+    </div>
+
+    <div id="filter-reset-bar" class="hidden mb-6 flex items-center justify-between bg-white/75 border border-[#DCE2E7] rounded-md px-3.5 py-2">
+      <span id="filter-description" class="font-sans-ui text-[12.5px] text-[#465159]"></span>
+      <button
+        type="button"
+        id="reset-filter-btn"
+        class="font-mono-catalog text-[11px] uppercase tracking-[0.08em] text-[#22292E] underline underline-offset-4 hover:text-[#487599] py-1 px-2"
+      >
+        Show All
+      </button>
+    </div>
+
+    <section aria-label="Archive Entries" id="entries-container" class="flex flex-col gap-7 lg:gap-8"></section>
+
+    <footer class="mt-14 lg:mt-20 pt-8 border-t border-[#CBD3D9] text-center">
+      <p class="font-display italic text-[19px] sm:text-[21px] text-[#333C42] mb-2">
+        Add a note to the archive
+      </p>
+      <p class="font-reading text-[15.5px] text-[#56626B] leading-relaxed max-w-[380px] lg:max-w-[460px] mx-auto mb-5">
+        If you hold a letter, photograph, poem, or memory of Brahmananda Patiri, you are warmly invited to share it for inclusion in this folio.
+      </p>
+
+      <a
+        href="#contribute-note"
+        id="contribute-btn"
+        class="inline-flex items-center gap-2 font-sans-ui text-[12.5px] uppercase tracking-[0.11em] font-medium text-[#22292E] bg-white/85 hover:bg-white border border-[#B8C3CB] px-5 py-3 rounded-[4px] shadow-xs transition"
+      >
+        <span>Submit a Memory or Note</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+
+      <p class="mt-9 font-mono-catalog text-[10.5px] uppercase tracking-[0.1em] text-[#7C8790]">
+        In Memoriam · Brahmananda Patiri
+      </p>
+    </footer>
+
+  </main>
+
+  <button
+    type="button"
+    id="back-to-top"
+    aria-label="Scroll back to top"
+    class="fixed bottom-6 right-5 lg:right-8 opacity-0 pointer-events-none transition-opacity duration-200 bg-white/90 hover:bg-white text-[#22292E] border border-[#C3CCD3] rounded-full px-3.5 py-2 font-mono-catalog text-[11px] uppercase tracking-[0.08em] shadow-sm z-40"
+  >
+    ↑ Index
+  </button>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="entries.js"></script>
+  <script>
+    const entriesContainer = document.getElementById('entries-container');
+    const legendButtons = document.querySelectorAll('.legend-btn');
+    const filterResetBar = document.getElementById('filter-reset-bar');
+    const filterDescription = document.getElementById('filter-description');
+    const activeFilterLabel = document.getElementById('active-filter-label');
+    const resetFilterBtn = document.getElementById('reset-filter-btn');
+    const backToTopBtn = document.getElementById('back-to-top');
+    const toastEl = document.getElementById('toast');
+
+    let currentFilter = 'all';
+    let toastTimer = null;
+
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove('show');
+      }, 2400);
+    }
+
+    function updateCounts() {
+      const counts = { portraits: 0, notebook: 0, memories: 0 };
+      ARCHIVE_ENTRIES.forEach(entry => {
+        if (counts[entry.category] !== undefined) {
+          counts[entry.category]++;
+        }
+      });
+
+      Object.keys(counts).forEach(key => {
+        const el = document.getElementById(`count-${key}`);
+        if (el) {
+          el.textContent = String(counts[key]).padStart(2, '0');
+        }
+      });
+    }
+
+    function formatPoemHTML(rawText) {
+      const stanzas = rawText.trim().split(/\n\s*\n/);
+      return stanzas
+        .map(stanza => {
+          const lines = stanza
+            .split('\n')
+            .map(line => `<span class="poem-line">${escapeHTML(line.trim())}</span>`)
+            .join('');
+          return `<div class="mb-4 last:mb-0">${lines}</div>`;
+        })
+        .join('');
+    }
+
+    function formatProseHTML(rawText) {
+      return rawText
+        .trim()
+        .split(/\n\s*\n/)
+        .map(p => `<p>${escapeHTML(p.trim())}</p>`)
+        .join('');
+    }
+
+    function escapeHTML(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderEntries(filter = 'all') {
+      const filtered = filter === 'all'
+        ? ARCHIVE_ENTRIES
+        : ARCHIVE_ENTRIES.filter(entry => entry.category === filter);
+
+      entriesContainer.innerHTML = '';
+
+      filtered.forEach((entry, idx) => {
+        const cat = CATEGORIES[entry.category];
+        const catalogNum = String(idx + 1).padStart(2, '0');
+
+        const article = document.createElement('article');
+        article.id = entry.id;
+        article.className = 'archive-card p-5 sm:p-6 lg:p-7 relative overflow-hidden';
+        article.style.borderLeft = `4px solid ${cat.color}`;
+
+        const bodyHTML = entry.format === 'poem'
+          ? `<div class="poem-body font-reading mt-4 lg:mt-0 max-w-[60ch]">${formatPoemHTML(entry.content)}</div>`
+          : `<div class="prose-body font-reading mt-3.5 lg:mt-0 max-w-[62ch] ${entry.format === 'field-note' ? 'italic text-[#2C353B]' : ''}">${formatProseHTML(entry.content)}</div>`;
+
+        article.innerHTML = `
+          <div class="archive-card-inner">
+            <div class="entry-margin-meta pb-3 border-b border-[#E6EBEF]">
+              <div class="flex items-center justify-between lg:flex-col lg:items-start gap-2 mb-2">
+                <span class="font-mono-catalog text-[10.5px] uppercase tracking-[0.1em] text-[#636F78]">
+                  No. ${catalogNum} · ${escapeHTML(cat.label)}
+                </span>
+                <button
+                  type="button"
+                  class="copy-link-btn font-mono-catalog text-[10.5px] text-[#7C8790] hover:text-[#22292E] transition px-2 py-0.5 lg:px-0 rounded hover:bg-black/5 lg:hover:bg-transparent"
+                  data-id="${escapeHTML(entry.id)}"
+                  title="Copy direct link to this entry"
+                >
+                  # Link
+                </button>
+              </div>
+
+              <div class="font-sans-ui text-[13px] text-[#535E66] flex flex-wrap lg:flex-col items-center lg:items-start gap-x-2 gap-y-0.5">
+                <span class="font-medium text-[#2A3339]">${escapeHTML(entry.author)}</span>
+                ${entry.meta ? `<span class="lg:hidden text-[#9AA4AC]">·</span><span class="text-[12px] text-[#69757E]">${escapeHTML(entry.meta)}</span>` : ''}
+              </div>
+            </div>
+
+            <div class="min-w-0">
+              ${entry.title ? `<h2 class="font-display font-semibold text-[23px] sm:text-[26px] leading-[1.2] text-[#1D2328] mb-3">${escapeHTML(entry.title)}</h2>` : ''}
+              ${bodyHTML}
+            </div>
+          </div>
+        `;
+
+        entriesContainer.appendChild(article);
+      });
+
+      document.querySelectorAll('.copy-link-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-id');
+          const url = `${window.location.origin}${window.location.pathname}#${id}`;
+          history.replaceState(null, '', `#${id}`);
+
+          const tempInput = document.createElement('input');
+          tempInput.value = url;
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          try {
+            document.execCommand('copy');
+            showToast('Direct link copied to clipboard');
+          } catch (err) {
+            showToast('Link updated in address bar');
+          }
+          document.body.removeChild(tempInput);
+        });
+      });
+    }
+
+    function setFilter(category, shouldScroll = true) {
+      if (currentFilter === category && category !== 'all') {
+        currentFilter = 'all';
+      } else {
+        currentFilter = category;
+      }
+
+      legendButtons.forEach(btn => {
+        const isMatch = btn.getAttribute('data-filter') === currentFilter;
+        btn.classList.toggle('active', isMatch);
+      });
+
+      if (currentFilter === 'all') {
+        activeFilterLabel.textContent = 'Complete Folio';
+        filterResetBar.classList.add('hidden');
+      } else {
+        const cat = CATEGORIES[currentFilter];
+        activeFilterLabel.textContent = cat.label;
+        filterDescription.textContent = cat.description;
+        filterResetBar.classList.remove('hidden');
+      }
+
+      renderEntries(currentFilter);
+
+      if (shouldScroll) {
+        const anchor = document.getElementById('archive-feed-anchor');
+        if (anchor) {
+          anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    }
+
+    legendButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+        setFilter(filter, true);
+      });
+    });
+
+    resetFilterBtn.addEventListener('click', () => {
+      setFilter('all', false);
+    });
+
+    document.getElementById('contribute-btn').addEventListener('click', (e) => {
+      const href = e.currentTarget.getAttribute('href');
+      if (href === '#contribute-note') {
+        e.preventDefault();
+        showToast('Tip: Replace href="#contribute-note" with your Google Form link');
+      }
+    });
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 420) {
+        backToTopBtn.classList.remove('opacity-0', 'pointer-events-none');
+      } else {
+        backToTopBtn.classList.add('opacity-0', 'pointer-events-none');
+      }
+    }, { passive: true });
+
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    updateCounts();
+    renderEntries('all');
+
+    if (window.location.hash) {
+      const targetEl = document.querySelector(window.location.hash);
+      if (targetEl) {
+        setTimeout(() => {
+          targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 150);
+      }
+    }
+  </script>
+</body>
+</html>
