@@ -20,9 +20,16 @@
     /* Custom Local Font — match exact filename & extension in your fonts/ folder */
     @font-face {
       font-family: 'CustomTributeSerif';
-      src: url('fonts/CustomTributeSerif.woff2') format('woff2'),
-           url('fonts/CustomTributeSerif.ttf') format('truetype'),
-           url('fonts/CustomTributeSerif.otf') format('opentype');
+      src: url('fonts/EPKAISHO.ttf') format('truetype'),
+           
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+	@font-face {
+      font-family: 'CustomSans';
+      src: url('fonts/LEMONMILK.otf') format('opentype'),
+           
       font-weight: 400;
       font-style: normal;
       font-display: swap;
@@ -67,13 +74,14 @@
     }
 
     .font-display {
-      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-family: 'CustomTributeSerif';
+	 
     }
     .font-reading {
-      font-family: 'CustomTributeSerif', 'Newsreader', Georgia, serif;
+      font-family:  'Newsreader', Georgia, serif;
     }
     .font-sans-ui {
-      font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'CustomSans', -apple-system, BlinkMacSystemFont, sans-serif;
     }
     .font-mono-catalog {
       font-family: 'IBM Plex Mono', monospace;
@@ -165,7 +173,9 @@
       }
 
       .hero-poster-grid {
-        gap: 14px 16px;
+	 grid-template-rows: auto 1fr;
+    gap: 14px 16px;
+    align-items: start;
       }
 
       .hero-left-col {
@@ -177,8 +187,11 @@
       }
 
       .pane-main-frame {
-        grid-row: 1 / 3;
-        min-height: 250px;
+        grid-column: 2;
+    grid-row: 1 / 3;
+    margin-top: 200px; /* Controls how far down the top of the right photo sits */
+    height: 310px;     /* Controls the height/ratio of the right photo */
+    min-height: 0;
       }
 
       .desktop-side-panel {
@@ -496,7 +509,7 @@
 
       <div class="hero-poster-grid">
         <div class="hero-left-col">
-          <div class="window-pane pane-tall rounded-[3px]">
+          <div class="window-pane pane-tall ">
             <img
               src="img/heroTL.jpg"
               alt="Sunlit wooded hills rising behind tall golden grass"
@@ -505,7 +518,7 @@
             />
           </div>
 
-          <div class="window-pane pane-small-square rounded-[3px]">
+          <div class="window-pane pane-small-square ">
             <img
               src="img/heroBL.jpg"
               alt="Clear stream water edging mossy grass"
@@ -520,18 +533,18 @@
             Notes on and by a<br />romanticist
           </p>
 
-          <h1 class="font-display font-medium text-[31px] sm:text-[37px] leading-[1.06] tracking-[-0.01em] text-[#1D2328] break-words">
+          <h1 class="font-display font-medium text-[31px] sm:text-[37px] leading-[1.06] tracking-[-0.01em] text-[#1D2328] break-words ">
             Brahmananda<br />Patiri
           </h1>
 
           <div class="mt-3 pt-2.5 border-t border-[#CBD3D9]">
             <p class="font-mono-catalog text-[10.5px] uppercase tracking-[0.09em] text-[#636F78] leading-relaxed">
-              Forester · Naturalist · Poet · Archivist
+              Forester · Naturalist · Poet · Historian
             </p>
           </div>
         </div>
 
-        <div class="window-pane pane-main-frame rounded-[3px]">
+        <div class="window-pane pane-main-frame ">
           <img
             src="img/heroBR.jpg"
             alt="Sunlit golden meadow alongside a mountain river"
@@ -543,17 +556,17 @@
 
       <div class="desktop-side-panel mt-7 lg:mt-0">
         <div class="desktop-title-block">
-          <p class="font-display text-[21px] leading-[1.25] text-[#2F373D] tracking-[0.01em] mb-2.5">
+          <p class="font-display text-[21px] leading-[1.25] text-[#2F373D] tracking-[0.11em] mb-2.5 break-words">
             Notes on and by a romanticist
           </p>
 
-          <h1 class="font-display font-medium text-[46px] xl:text-[50px] leading-[1.04] tracking-[-0.01em] text-[#1D2328]">
+          <h1 class="font-display font-medium text-[31px] sm:text-[37px] leading-[1.12] tracking-[0.10em] text-[#1D2328] break-words"">
             Brahmananda<br />Patiri
           </h1>
 
           <div class="mt-4 pt-3 border-t border-[#CBD3D9]">
             <p class="font-mono-catalog text-[11px] uppercase tracking-[0.1em] text-[#636F78] leading-relaxed">
-              Forester · Naturalist · Poet · Archivist
+              Forester · Naturalist · Poet · Historian
             </p>
           </div>
         </div>

@@ -259,6 +259,19 @@ About an hour into the drive we arrived at a small hamlet, 'Panbang' in the Assa
 
 মানুহ এদিন এই পৃথিৱীৰ পৰা আঁতৰি যায়, কিন্তু তেওঁলোকৰ কৰ্ম, আদৰ্শ আৰু স্মৃতিয়ে আনৰ হৃদয়ত চিৰদিনৰ বাবে স্থান লাভ কৰি থাকে।`
   },
+    {
+    id: 'xomoy',
+    category: 'notebook',
+    format: 'poem',
+    title: '',
+    author: 'Brahmananda Patiri',
+    meta: '7 May 2024',
+	image: 'img/time.png',
+	imagePosition: 'center 70%',
+    content: `সময় অতি নিষ্ঠুৰ,
+সত্য সদায়ে কঠোৰ।
+বাস্তৱতাত কলিয়া ডাৱৰৰ ভৰপুৰ।`
+  },
 
 
 ];
